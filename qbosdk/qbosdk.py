@@ -208,7 +208,7 @@ class QuickbooksOnlineSDK:
                     # {"error":"invalid_grant","error_description":"Incorrect or invalid refresh token"}
                     raise InvalidTokenError('Error: {0}'.format(response.status_code), response.text)
 
-            raise WrongParamsError('Something wrong with the request body: %s', response.text)
+            raise WrongParamsError('Something wrong with the request body: %s', response=response.text)
 
         elif response.status_code == 401:
             raise UnauthorizedClientError('Wrong client secret or/and refresh token', response.text)
